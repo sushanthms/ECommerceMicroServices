@@ -1,0 +1,13 @@
+# Build output
+**/bin/
+**/obj/
+frontend/node_modules/
+frontend/dist/
+
+
+# IDE and OS files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store

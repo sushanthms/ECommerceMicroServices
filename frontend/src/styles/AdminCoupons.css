@@ -1,0 +1,132 @@
+
+.home-page.admin-theme {
+  min-height: 100vh;
+  padding: 25px;
+  background: #f8f3e8;
+  color: #180f03;
+}
+
+.home-page h1 {
+  margin-bottom: 22px;
+}
+
+.panel {
+  padding: 22px;
+  background: #fffdf8;
+  border: 1px solid #e5dccb;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(80, 65, 45, 0.10);
+}
+
+.panel h2 {
+  margin: 0 0 18px;
+}
+
+.inline-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.inline-form label {
+  color: #756f64;
+  font-size: 14px;
+}
+
+.inline-form input,
+.inline-form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #e5dccb;
+  border-radius: 6px;
+  background: #f8f3e8;
+  color: #180f03;
+}
+
+.inline-form button,
+.product-table button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #b4533c;
+  color: white;
+  cursor: pointer;
+}
+
+.inline-form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.inline-form button:hover,
+.product-table button:hover {
+  background: #963d2d;
+}
+
+.inline-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.product-table th,
+.product-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e5dccb;
+  text-align: left;
+}
+
+.product-table th {
+  background: #f8f3e8;
+  color: #756f64;
+}
+
+.product-table td {
+  font-size: 14px;
+}
+
+.product-table .edit-btn {
+  background: #16a34a;
+}
+
+.product-table .edit-btn:hover {
+  background: #15803d;
+}
+
+.product-table .cancel-btn {
+  background: #b4533c;
+}
+
+.product-table button {
+  font-size: 13px;
+}
+
+.panel:has(.product-table) {
+  overflow-x: auto;
+}
+
+@media (max-width: 800px) {
+  .inline-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .home-page.admin-theme {
+    padding: 15px;
+  }
+
+  .inline-form {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-form button {
+    grid-column: auto;
+  }
+}

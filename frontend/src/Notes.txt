@@ -1,0 +1,169 @@
+1
+
+Layered Architecture (N-tier architectural approach)
+Layer means a logical separation of responsibilities in code
+Tier means a separately deployed or physically separated part of the application.
+
+we have done n layered Architecture
+
+Presentation Layer
+Controllers. 
+admin clicks the Approve button in React.
+Controllers recevies the request and does some checking and forwards to Services
+
+Business Logic Layer
+Services. it does the operation
+Check whether the review exists.
+Check whether the review can be approved.
+Change its approval status.
+Trigger necessary cache invalidation and summary refresh.
+
+Data Access Layer
+The application uses EF Core through AppDbContext.
+
+Database Layer
+SQL Server
+
+Our ecommerce application follows a three-tier architecture.
+
+-Presentation tier: We use React for the frontend, which handles the user interface and user interactions.
+- Application tier: We use ASP.NET Core Web API to handle HTTP requests, authentication, business logic, and application operations.
+- Data tier: We use SQL Server to store application data, and Entity Framework Core to interact with the database.
+
+Within the ASP.NET Core backend, we follow a layered structure to separate responsibilities:
+
+- Controllers handle incoming HTTP requests and return responses.
+- Services contain the business logic.
+- DTOs define the data transferred between the frontend and backend.
+- Models represent our application entities.
+- Data layer contains the DbContext and handles database access through Entity Framework Core.
+
+The frontend communicates with the backend through REST APIs, and the backend communicates with SQL Server using Entity Framework Core.
+
+Our backend is currently a layered monolithic application. The different modules, such as authentication, products, orders, coupons, and reviews, are organized within the same ASP.NET Core application rather than being independently deployed microservices.
+Important: Don't say Controllers, Services, DTOs, Models, and Data are five tiers. They are internal backend components/layers
+
+2
+
+How a request flows through the ASP.NET Core backend
+
+3
+
+Dependency Injection
+A dependency is something a class needs to perform its work.
+
+Without Dependency Injection
+
+The controller is responsible for creating the service.
+If OrderService needs other dependencies, the controller may need to create those too.
+Object creation becomes difficult to manage as the application grows.
+
+With Dependency Injection
+
+DI container creates the OrderService object and provides it to the controller.
+The controller does not need to create the object using new.
+
+Other languages have Dependency Injection, manual dependency passing or DI frameworks(installing)
+
+OrdersController needs OrderService to process order operations.
+OrderService needs AppDbContext to access the database.
+ReviewService might need a cache service to retrieve cached review information
+
+The controller simply receives the OrderService object it needs.
+
+It doesn't need to know:
+- How the object is created.
+- What configuration it requires.
+- How its own dependencies are created.
+This is Dependency Injection.
+
+Definition: Dependency Injection is a design technique in which a class receives the objects it depends on from an external source instead of creating those objects itself.
+
+IoC describes what we want to achieve: transfer control.
+DI describes one way to achieve it: provide dependencies externally.
+
+IoC is a broader design principle, DI is one technique to implement it. 
+
+Order Controller needs OrderService
+It checks the constructor of OrderService.
+It sees that OrderService needs AppDbContext.
+It resolves AppDbContext.
+It creates OrderService and provides it to the controller.
+This is called recursive dependency resolution.
+Resolving nested dependencies means the DI container automatically finds and provides dependencies that are required by other dependencies.
+
+Lifetimes of the Services
+
+we have two version of same service. Servcie1 and Servcie2. a controller uses it. if we have interface we can switch the service while registering it in program.class
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IOrderService, NewOrderService>();
+
+Constructor Injection
+Method Injection- public IActionResult GetOrders([FromServices] OrderService service) It is used when a service is needed for one particular method
+
+we have two servcies which do sam wrok but have different way of implementaion. OrderService1, OrderService2
+we can use keyed Dependency Injection.
+builder.Services.AddKeyedScoped<IOrderService, OrderService1>("service1");
+builder.Services.AddKeyedScoped<IOrderService, OrderService2>("service2");
+
+public OrdersController1([FromKeyedServices("service1")] IOrderService service)
+
+Property Injection
+a class does not compulsory need a servcie, if it is present it will use it
+
+public class OrderService
+{
+    public ILogger<OrderService>? Logger { get; set; }
+
+    public void PlaceOrder()
+    {
+        Logger?.LogInformation("Order placed");
+    }
+}
+
+
+
+Rate Limiting
+
+1. IP-based rate limiting
+Identify requests using the client's IP address.
+
+2. User-based rate limiting
+Identify requests using the authenticated user's ID.
+
+3. API key-based rate limiting
+Identify requests using an API key.
+Example: An external integration gets 1,000 requests per hour.
+Useful for public APIs and partner integrations.
+
+
+4. Endpoint-based rate limiting
+Different endpoints get different limits.
+Example:
+- Login: 5 requests/minute.
+- Product listing: 100 requests/minute.
+- Review submission: 5 requests/minute.
+
+5. Global rate limiting
+Apply a limit to the overall application or API.
+Example: Maximum 5,000 requests per minute across an application instance.
+
+
+6. Concurrency limiting
+Limits how many requests can execute simultaneously, rather than how many requests arrive per minute.
+Example: Only 50 expensive report-generation operations can run at once.
+
+Rate-limiting algorithms
+These are also frequently asked in interviews.
+Algorithm	    How it works
+Fixed Window	Counts requests within fixed time intervals
+Sliding Window	Tracks requests over a moving time interval
+Token Bucket	Requests consume tokens; tokens refill over time
+Leaky Bucket	Processes requests at a controlled rate
+
+Retry-After header to indicate when the client can retry.
+
+Imagine 100 users are connected through the same office or college Wi-Fi.
+They might all share the same public IP address.
+An IP-only policy might incorrectly restrict legitimate users.
+Also, when your application is behind a reverse proxy, you must configure trusted forwarded headers correctly. Never blindly trust an arbitrary X-Forwarded-For header because clients can spoof it.

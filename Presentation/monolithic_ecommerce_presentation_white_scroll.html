@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monolithic E-Commerce Application | Internship Presentation</title>
+<style>
+:root{
+  --bg:#f4f7fb;--surface:#ffffff;--surface-soft:#f7faff;--line:#dce5f0;
+  --text:#17263c;--muted:#60718a;--accent:#315f9e;--accent-soft:#eaf1fb;
+  --teal:#278477;--shadow:0 8px 24px rgba(35,58,88,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.app{min-height:100vh;display:flex}
+.sidebar{
+  width:260px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);
+  padding:26px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column
+}
+.brand{padding:0 12px 24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand small{color:var(--teal);letter-spacing:1.7px;text-transform:uppercase;font-size:10px;font-weight:800}
+.brand h2{font-size:18px;line-height:1.35;margin:9px 0 0;color:#203653}
+.nav-label{font-size:10px;color:#8796aa;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px;margin:5px 0 10px}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav a{text-decoration:none;color:#5b6c83;padding:12px;border-radius:9px;font-size:13px;display:flex;gap:11px;align-items:center;transition:.2s}
+.nav a:hover{background:#f0f5fc;color:#244e82}
+.nav a.active{background:#eaf1fb;color:#244e82;font-weight:700;border-left:3px solid var(--accent);padding-left:9px}
+.nav .num{font-size:10px;color:#91a0b4;width:18px}
+.sidebar-foot{margin-top:auto;padding:14px 12px;color:#8a98aa;font-size:11px;line-height:1.6}
+.main{flex:1;min-width:0}
+.topbar{height:62px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;color:var(--muted);font-size:12px;position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}
+.topbar strong{color:#263e5d}
+.topbar .hint{color:#8392a6}
+.content{max-width:1200px;margin:0 auto;padding:34px 5vw 70px}
+.slide{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:42px 46px;margin:0 0 28px;min-height:440px;box-shadow:var(--shadow);scroll-margin-top:86px}
+.slide.hero{min-height:590px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#fff 0%,#f2f7ff 100%)}
+.eyebrow{color:var(--teal);font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:800;margin-bottom:14px}
+h1{font-size:clamp(40px,5vw,68px);line-height:1.04;letter-spacing:-2px;margin:0 0 20px;color:#1b2d47}
+h2{font-size:clamp(27px,3vw,39px);letter-spacing:-1px;margin:0 0 12px;color:#203653}
+h3{font-size:17px;margin:0 0 9px;color:#263d5c}
+.lead{font-size:19px;color:#596d87;line-height:1.65;max-width:800px}
+.muted{color:var(--muted);line-height:1.7}
+.pill{display:inline-block;border:1px solid #d3e0f1;color:#345c8e;background:#f0f5fc;padding:7px 11px;border-radius:30px;font-size:11px;margin:5px 5px 0 0}
+.hero-line{height:4px;width:90px;background:var(--accent);margin:25px 0}
+.hero-meta{display:flex;gap:34px;flex-wrap:wrap;margin-top:36px;color:#75869d;font-size:12px}
+.hero-meta b{display:block;color:#29415f;font-size:14px;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface-soft);border:1px solid var(--line);border-radius:13px;padding:20px}
+.card p{font-size:13px;line-height:1.65;color:var(--muted);margin:7px 0 0}
+.icon{width:34px;height:34px;border-radius:9px;background:#e8f0fb;color:#315f9e;display:grid;place-items:center;font-size:16px;margin-bottom:14px;font-weight:700}
+.flow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}
+.flowbox{padding:17px 19px;border:1px solid #d5e1ef;background:#f7faff;border-radius:12px;text-align:center;min-width:145px}
+.flowbox b{display:block;font-size:14px;color:#29415f}
+.flowbox small{color:var(--muted);font-size:11px;display:block;margin-top:6px}
+.arrow{color:var(--accent);font-size:24px}
+.arch{width:100%;background:#f8fbff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:20px}
+.arch svg{width:100%;height:auto;display:block;max-height:470px}
+.arch-note{font-size:11px;color:#8493a7;text-align:center;margin-top:8px}
+.bullet-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.bullet{display:flex;gap:12px;background:#f8fbff;border:1px solid var(--line);padding:14px;border-radius:10px}
+.dot{width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:6px;flex-shrink:0}
+.bullet b{font-size:13px;color:#29415f}
+.bullet span{display:block;color:var(--muted);font-size:12px;line-height:1.55;margin-top:4px}
+.callout{border-left:3px solid #c69b48;background:#fff9ec;padding:14px 17px;border-radius:0 9px 9px 0;color:#715a2d;font-size:13px;line-height:1.65;margin-top:20px}
+.code-slot{margin-top:18px;padding:15px 17px;border:1px dashed #9aadc5;border-radius:10px;background:#f8fbff;color:#60748e;font-size:12px;line-height:1.6}
+.code-slot b{color:#29415f}
+.section-number{float:right;color:#a4b1c2;font-size:12px;font-weight:700}
+.end-note {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 26px;
+  color: #8997a9;
+  font-size: 11px;
+}
+
+.sidebar{overflow-y:auto}
+.nav-label{margin-top:16px}
+
+.tbl{width:100%;border-collapse:collapse;margin-top:20px;font-size:13px}
+.tbl th{text-align:left;color:#6b7c93;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:10px 12px;border-bottom:2px solid var(--line)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);color:#3b506b;vertical-align:top;line-height:1.55}
+
+.chip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.5px;padding:3px 10px;border-radius:20px;margin:0 6px 8px 0;text-transform:uppercase}
+.chip.ok{background:#e4f3ef;color:#205d53}
+.chip.study{background:#eaf1fb;color:#315f9e}
+
+.flow.tight{margin:22px 0 8px}
+.flow.tight .flowbox{min-width:120px;padding:14px}
+
+/* Microservices communication diagram */
+.dg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dg .n {
+  fill: #ffffff;
+  stroke: #cbd8e8;
+  stroke-width: 1.5;
+}
+
+.dg .n.gate {
+  fill: #eaf1fb;
+  stroke: #7c9dc5;
+}
+
+.dg .n.svc {
+  fill: #f7faff;
+  stroke: #8fa9ca;
+}
+
+.dg .n.db {
+  fill: #e4f3ef;
+  stroke: #65a99b;
+}
+
+.dg .n.bus {
+  fill: #fff7e8;
+  stroke: #d7ad5a;
+}
+
+.dg .c {
+  fill: #29415f;
+  font-size: 14px;
+  text-anchor: middle;
+  font-family: Arial, sans-serif;
+}
+
+.dg .c.b {
+  font-weight: 700;
+}
+
+.dg .c.sm,
+.dg .sm {
+  font-size: 11px;
+  fill: #60718a;
+}
+
+.dg .ln {
+  fill: none;
+  stroke-width: 2;
+}
+
+.dg .ln.http {
+  stroke: #477bb5;
+}
+
+.dg .ln.ev {
+  stroke: #c69b48;
+  stroke-dasharray: 6 5;
+}
+
+.dg .ln.plain {
+  stroke: #9aadc5;
+}
+
+
+.workflow-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.workflow-sections .card {
+  margin: 0;
+}
+
+.workflow-sections .flow {
+  margin: 18px 0;
+}
+
+.workflow-sections ol {
+  padding-left: 22px;
+  line-height: 1.7;
+}
+
+.workflow-sections .muted {
+  line-height: 1.6;
+}
+
+
+@media(max-width:900px){
+ .sidebar{width:220px;padding:20px 12px}.slide{padding:32px 28px}.grid.three{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:14px}.brand{padding:0 8px 12px;margin-bottom:10px}.brand h2{font-size:15px}
+ .nav{display:grid;grid-template-columns:repeat(2,1fr)}.nav-label,.sidebar-foot{display:none}.nav a{padding:9px;font-size:11px}
+ .topbar{height:52px;padding:0 16px}.topbar .hint{display:none}.content{padding:18px 12px 40px}
+ .slide,.slide.hero{padding:27px 20px;min-height:0;margin-bottom:16px}.slide.hero{min-height:450px}
+ .grid,.grid.three,.bullet-list{grid-template-columns:1fr}.hero-meta{gap:20px}
+}
+@media print{
+ body{background:#fff}.sidebar,.topbar{display:none}.content{padding:0;max-width:none}
+ .slide{box-shadow:none;break-after:page;margin:0 0 12px;border-radius:0;min-height:95vh}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+        <div class="nav-label">Presentation sections</div>
+    <nav class="nav" id="nav">
+
+  <div class="nav-label">Task 1 · Monolith</div>
+  <a class="active" href="#overview"><span class="num">01</span> Overview</a>
+  <a href="#architecture"><span class="num">02</span> Architecture</a>
+  <a href="#modules"><span class="num">03</span> Core modules</a>
+  <a href="#authentication"><span class="num">04</span> Authentication</a>
+  <a href="#admin"><span class="num">05</span> Admin management</a>
+  <a href="#notifications"><span class="num">06</span> Notifications</a>
+  <a href="#caching"><span class="num">07</span> Caching</a>
+  <a href="#summary"><span class="num">08</span> Summary</a>
+
+  <div class="nav-label">Task 2 · Integration</div>
+  <a href="#integration-overview"><span class="num">09</span> Shared database</a>
+  <a href="#review-integration"><span class="num">10</span> Review management</a>
+  <a href="#laptop-communication"><span class="num">11</span> Laptop communication</a>
+
+  <div class="nav-label">Task 3 · Microservices</div>
+  <a href="#microservices-overview"><span class="num">12</span> Overview</a>
+  <a href="#microservices-architecture"><span class="num">13</span> Architecture</a>
+  <a href="#ms-services"><span class="num">14</span> Services & databases</a>
+  <a href="#ms-gateway"><span class="num">15</span> API Gateway</a>
+  <a href="#http-communication"><span class="num">16</span> HTTP communication</a>
+  <a href="#rabbitmq-messaging"><span class="num">17</span> RabbitMQ messaging</a>
+  <a href="#reliability"><span class="num">18</span> Reliability</a>
+  <a href="#ms-workflow"><span class="num">19</span> Application workflow</a>
+  <a href="#microservices-summary"><span class="num">20</span> Summary</a>
+
+</nav>
+      </aside>
+
+  <main class="main">
+    <div class="topbar"><span><strong>Task 1</strong> &nbsp; / &nbsp; Monolithic Application</span></div>
+    <div class="content">
+      <section class="slide hero" id="overview">
+        <div class="eyebrow">Task 01 · Individual project</div>
+        <h1>Monolithic<br><span style="color:var(--accent)">E-Commerce</span><br>Application</h1>
+        <div class="hero-line"></div>
+        <p class="lead">Designing and developing an online shopping application with a single ASP.NET Core backend, React frontend, and a relational database.</p>
+        <div>
+          <span class="pill">ASP.NET Core Web API</span><span class="pill">React</span><span class="pill">SQL Server</span><span class="pill">Entity Framework Core</span>
+        </div>
+        <div class="hero-meta">
+          <div><b>Architecture</b>Monolithic</div><div><b>Backend</b>ASP.NET Core</div><div><b>Frontend</b>React</div><div><b>Data</b>SQL Server</div>
+        </div>
+      </section>
+
+      <section class="slide" id="architecture">
+        <span class="section-number">02</span><div class="eyebrow">System design</div>
+        <h2>Application architecture</h2>
+        <p class="muted">The application is organized as one backend containing the business modules. The React client communicates with the backend through HTTP APIs, and the backend accesses the database through EF Core.</p>
+        <div class="arch">
+          <svg viewBox="0 0 1000 500" role="img" aria-label="Monolithic e-commerce architecture diagram">
+            <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#527eae"/></marker></defs>
+            <rect x="350" y="18" width="300" height="70" rx="13" fill="#e7f0fc" stroke="#7196c2" stroke-width="2"/>
+            <text x="500" y="48" fill="#203d61" font-size="18" text-anchor="middle" font-weight="700">React Frontend</text><text x="500" y="69" fill="#607894" font-size="12" text-anchor="middle">Pages · Components · Axios</text>
+            <path d="M500 88 V130" stroke="#527eae" stroke-width="2.5" marker-end="url(#arr)"/><text x="518" y="114" fill="#607894" font-size="11">HTTP / JSON</text>
+            <rect x="185" y="135" width="630" height="315" rx="18" fill="#edf3fb" stroke="#91a9c7" stroke-width="2"/>
+            <text x="500" y="165" fill="#203d61" font-size="17" text-anchor="middle" font-weight="700">ASP.NET Core Web API — Single Backend</text>
+            <rect x="215" y="190" width="175" height="76" rx="10" fill="#fff" stroke="#9bb2ce"/><text x="302" y="220" fill="#294968" font-size="14" text-anchor="middle" font-weight="700">Authentication</text><text x="302" y="242" fill="#657b96" font-size="11" text-anchor="middle">JWT · Roles</text>
+            <rect x="412" y="190" width="175" height="76" rx="10" fill="#fff" stroke="#9bb2ce"/><text x="499" y="220" fill="#294968" font-size="14" text-anchor="middle" font-weight="700">Products & Orders</text><text x="499" y="242" fill="#657b96" font-size="11" text-anchor="middle">Catalog · Checkout</text>
+            <rect x="609" y="190" width="175" height="76" rx="10" fill="#fff" stroke="#9bb2ce"/><text x="696" y="220" fill="#294968" font-size="14" text-anchor="middle" font-weight="700">Admin</text><text x="696" y="242" fill="#657b96" font-size="11" text-anchor="middle">Moderation · Dashboard</text>
+            <rect x="270" y="295" width="460" height="55" rx="10" fill="#fff" stroke="#9bb2ce"/><text x="500" y="318" fill="#294968" font-size="13" text-anchor="middle" font-weight="700">Application services · EF Core · Middleware</text><text x="500" y="337" fill="#657b96" font-size="11" text-anchor="middle">Business logic and data access in the same backend</text>
+            <rect x="350" y="385" width="300" height="48" rx="10" fill="#e4f3ef" stroke="#65a99b" stroke-width="2"/><text x="500" y="414" fill="#205d53" font-size="14" text-anchor="middle" font-weight="700">SQL Server Database</text>
+            <path d="M500 350 V383" stroke="#527eae" stroke-width="2.5" marker-end="url(#arr)"/>
+            <rect x="22" y="220" width="130" height="68" rx="10" fill="#f2f5fa" stroke="#a8b8cc"/><text x="87" y="247" fill="#294968" font-size="12" text-anchor="middle" font-weight="700">Redis Cache</text><text x="87" y="267" fill="#657b96" font-size="10" text-anchor="middle">Cached data</text>
+            <path d="M185 254 H154" stroke="#527eae" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="850" y="220" width="128" height="68" rx="10" fill="#f2f5fa" stroke="#a8b8cc"/><text x="914" y="247" fill="#294968" font-size="12" text-anchor="middle" font-weight="700">SignalR</text><text x="914" y="267" fill="#657b96" font-size="10" text-anchor="middle">Live updates</text>
+            <path d="M815 254 H848" stroke="#527eae" stroke-width="2" marker-end="url(#arr)"/>
+          </svg>
+                  </div>
+              </section>
+
+      <section class="slide" id="modules">
+        <span class="section-number">03</span><div class="eyebrow">Functional scope</div><h2>Core application modules</h2>
+        <p class="muted">The application supports the main shopping journey and administrative operations.</p>
+        <div class="grid three">
+          <div class="card"><div class="icon">01</div><h3>User accounts</h3><p>Registration, login, JWT authentication and role-based access.</p></div>
+          <div class="card">
+  <div class="icon">02</div>
+  <h3>Product catalogue</h3>
+  <p>Product listing, categories, product details, admin product management and popular product display.</p>
+</div>
+          <div class="card"><div class="icon">03</div><h3>Orders</h3><p>Order creation, order information and administrative order viewing.</p></div>
+          <div class="card"><div class="icon">04</div><h3>Reviews</h3><p>Customers submit reviews; administrators can view and manage them.</p></div>
+          <div class="card"><div class="icon">05</div><h3>Admin dashboard</h3><p>Sales and order information, customer/product counts and low-stock information.</p></div>
+          <div class="card"><div class="icon">06</div><h3>Notifications</h3><p>Low-stock product notifications with database storage, read/unread tracking and real-time updates.</p></div>
+        </div>
+              </section>
+
+      <section class="slide" id="authentication">
+        <span class="section-number">04</span><div class="eyebrow">Security flow</div><h2>Authentication & authorization</h2>
+        <p class="muted">JWT is used to authenticate API requests. Role-based authorization restricts admin endpoints to users with the Admin role.</p>
+        <div class="flow">
+          <div class="flowbox"><b>React Login</b><small>User enters credentials</small></div><div class="arrow">→</div>
+          <div class="flowbox"><b>Login API</b><small>Validates credentials</small></div><div class="arrow">→</div>
+          <div class="flowbox"><b>JWT Token</b><small>Returned to client</small></div><div class="arrow">→</div>
+          <div class="flowbox"><b>Protected API</b><small>Bearer token sent</small></div>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Authentication</h3><p>Answers: “Who is making this request?” The JWT bearer handler validates the token and establishes the user's identity.</p></div>
+          <div class="card"><h3>Authorization</h3><p>Answers: “Is this user allowed to do this?” Role checks and attributes such as <code>[Authorize(Roles = "Admin")]</code> protect restricted endpoints.</p></div>
+        </div>
+
+      </section>
+
+      
+<section class="slide" id="admin">
+  <span class="section-number">05</span>
+  <div class="eyebrow">Business features</div>
+  <h2>Products, orders & administration</h2>
+  <p class="muted">The backend exposes APIs for customer operations and separate administrative operations.</p>
+
+  <div class="bullet-list">
+    <div class="bullet">
+      <i class="dot"></i>
+      <div>
+        <b>Product catalogue</b>
+        <span>Customers can browse products, view product details, search and filter products by category.</span>
+      </div>
+    </div>
+
+    <div class="bullet">
+      <i class="dot"></i>
+      <div>
+        <b>Product reviews</b>
+        <span>Customers can submit and view product reviews along with the total review count and average rating.</span>
+      </div>
+    </div>
+
+    <div class="bullet">
+      <i class="dot"></i>
+      <div>
+        <b>Order management</b>
+        <span>Order data is stored and exposed through customer and admin API endpoints.</span>
+      </div>
+    </div>
+
+    <div class="bullet">
+      <i class="dot"></i>
+      <div>
+        <b>Admin dashboard</b>
+        <span>Displays key business figures such as sales, orders, customers, products and low-stock product information.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+      <section class="slide" id="notifications">
+<span class="section-number">06</span>
+        <h2>Low-stock admin notifications</h2>
+<p class="muted">When a product's stock reaches 5 or below, a notification is saved in the database and administrators receive a real-time update.</p>
+        <div class="flow">
+  <div class="flowbox"><b>Stock update</b><small>Product quantity changes</small></div><div class="arrow">→</div>
+  <div class="flowbox"><b>Low-stock check</b><small>Stock reaches 5 or below</small></div><div class="arrow">→</div>
+  <div class="flowbox"><b>Save & SignalR</b><small>Store notification and send event</small></div><div class="arrow">→</div>
+  <div class="flowbox"><b>Admin UI</b><small>Live notification and unread count</small></div>
+</div>
+        <div class="grid">
+  <div class="card"><h3>Notification APIs</h3><p>Retrieve notifications, get unread count, mark individual notifications as read and mark all as read.</p></div>
+  <div class="card"><h3>React + SignalR</h3><p>The admin interface receives real-time notifications and displays them without requiring a manual page refresh.</p></div>
+</div>
+              </section>
+
+      <section class="slide" id="caching">
+  <span class="section-number">07</span>
+  <div class="eyebrow">Performance</div>
+  <h2>Caching strategy</h2>
+  <p class="muted">
+    Redis improves application performance by reducing repeated database queries
+    and supporting efficient product tracking.
+  </p>
+
+  <div class="grid three">
+    <div class="card">
+      <div class="icon">R</div>
+      <h3>Redis caching</h3>
+      <p>
+        Caches frequently accessed data such as product categories, banners
+        and product listing information using the cache-aside approach.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">↻</div>
+      <h3>Cache invalidation</h3>
+      <p>
+        Removes or refreshes related cache entries when underlying data
+        changes to prevent outdated information from being served.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">P</div>
+      <h3>Product tracking</h3>
+      <p>
+        Uses Redis Sorted Sets for popular product rankings and Redis Lists
+        to maintain recently viewed products for each user.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    Key idea: Redis supports both frequently accessed data caching and
+    product tracking, while SQL Server remains the primary source of product information.
+  </div>
+</section>
+
+      <section class="slide" id="summary">
+        <span class="section-number">08</span><h2>Project Summary</h2>
+        <p class="lead">Building a complete web application by connecting frontend components, backend APIs, database operations and supporting infrastructure.</p>
+        <div class="grid">
+          <div class="card"><h3>Application development</h3><p>React frontend and ASP.NET Core Web API working together to support shopping and administration.</p></div>
+          <div class="card"><h3>Data and security</h3><p>EF Core and SQL Server for persistence, with JWT authentication and role-based authorization.</p></div>
+          <div class="card"><h3>Performance</h3><p>Redis caching and cache invalidation when data changes.</p></div>
+          <div class="card"><h3>Real-time updates</h3><p>SignalR-based low-stock notifications with database-backed read/unread tracking.</p></div>
+        </div>
+                      </section>
+
+
+
+      
+      <!-- TASK 2: SHARED DATABASE & MODULE INTEGRATION -->
+
+      <section class="slide hero" id="integration-overview">
+        <div class="eyebrow">Task 02 · Multi-laptop integration</div>
+        <h1>Shared Database<br><span style="color:var(--accent)">Module Integration</span></h1>
+        <div class="hero-line"></div>
+        <p class="lead">Integrated independently developed application modules running on different laptops while connecting them to a common SQL Server database.</p>
+        <div>
+          <span class="pill">ASP.NET Core Web API</span>
+          <span class="pill">React</span>
+          <span class="pill">SQL Server</span>
+          <span class="pill">HTTP Communication</span>
+          <span class="pill">Port Forwarding</span>
+        </div>
+        <div class="hero-meta">
+          <div><b>Setup</b>Multiple laptops</div>
+          <div><b>Database</b>Shared SQL Server</div>
+          <div><b>Integration</b>HTTP APIs</div>
+          <div><b>Connectivity</b>Port forwarding</div>
+        </div>
+      </section>
+
+      <section class="slide" id="review-integration">
+        <span class="section-number">10</span>
+        <div class="eyebrow">Review module development</div>
+        <h2>Review management & admin notifications</h2>
+        <p class="muted">Developed the review module and administrative review management features, allowing administrators to monitor and manage customer reviews.</p>
+
+        <div class="flow">
+          <div class="flowbox">
+            <b>Customer</b>
+            <small>Submits a review</small>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flowbox">
+            <b>Review API</b>
+            <small>Saves review and notification</small>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flowbox">
+            <b>Admin notification</b>
+            <small>New review alert</small>
+          </div>
+          <div class="arrow">→</div>
+          <div class="flowbox">
+            <b>Admin page</b>
+            <small>Manages reviews</small>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Review administration</h3>
+            <p>View customer reviews, hide or show reviews, and delete reviews when required.</p>
+          </div>
+          <div class="card">
+            <h3>Rating distribution</h3>
+            <p>Display the distribution of reviews across different star ratings.</p>
+          </div>
+          <div class="card">
+            <h3>Admin notifications</h3>
+            <p>Notify administrators when a new customer review is submitted.</p>
+          </div>
+          <div class="card">
+            <h3>Authentication integration</h3>
+            <p>Admin login from the review module sends an authentication request to the login module running on another laptop.</p>
+          </div>
+
+<div class="card">
+  <h3>Output Caching</h3>
+  <p>
+    Cached admin review-list API responses to reduce repeated database
+    queries. Cache entries are refreshed or invalidated when review data changes.
+  </p>
+</div>
+        </div>
+      </section>
+
+      <section class="slide" id="laptop-communication">
+        <span class="section-number">11</span>
+        <div class="eyebrow">Cross-laptop communication</div>
+        <h2>Connecting modules across laptops</h2>
+        <p class="muted">Used HTTP API calls and port forwarding to allow one laptop's backend to communicate with another laptop's backend.</p>
+
+        <div class="grid">
+          <div class="card">
+            <div class="icon">01</div>
+            <h3>Authentication flow</h3>
+            <div class="flow">
+              <div class="flowbox">
+                <b>Review laptop</b>
+                <small>Admin login request</small>
+              </div>
+              <div class="arrow">→</div>
+              <div class="flowbox">
+                <b>Login laptop</b>
+                <small>Validates credentials</small>
+              </div>
+            </div>
+            <p>The review module calls the common login backend hosted on another laptop and receives the authentication response.</p>
+          </div>
+
+          <div class="card">
+            <div class="icon">02</div>
+            <h3>Coupon validation flow</h3>
+            <div class="flow">
+              <div class="flowbox">
+                <b>Order laptop</b>
+                <small>Payment/order process</small>
+              </div>
+              <div class="arrow">→</div>
+              <div class="flowbox">
+                <b>Coupon laptop</b>
+                <small>Validates coupon</small>
+              </div>
+            </div>
+            <p>During checkout, the order backend sends an HTTP request to the coupon backend on another laptop to validate the coupon.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Port forwarding</h3>
+            <p>Used Dev Tunnels to expose local backend APIs so other laptops could access them.</p>
+          </div>
+          <div class="card">
+            <h3>Shared database</h3>
+            <p>All modules connect to the common SQL Server database while their backend code runs on separate laptops.</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          Key learning: separate backend applications can communicate through HTTP APIs and work with a shared database when their connections and endpoints are configured correctly.
+        </div>
+
+      
+      </section>
+
+
+
+<!-- SLIDE 12: MICROSERVICES OVERVIEW -->
+<section class="slide hero" id="microservices-overview">
+  <div class="eyebrow">Task 03 · Microservices project</div>
+
+  <h1>Microservices<br><span style="color:var(--accent)">E-Commerce</span><br>Application</h1>
+
+  <div class="hero-line"></div>
+
+  <p class="lead">
+    Developed an e-commerce application using separate ASP.NET Core
+    microservices. Services communicate through HTTP APIs and
+    RabbitMQ messaging, with each service managing its own database.
+  </p>
+
+  <div>
+    <span class="pill">ASP.NET Core</span>
+    <span class="pill">YARP Gateway</span>
+    <span class="pill">HttpClient</span>
+    <span class="pill">RabbitMQ</span>
+    <span class="pill">MassTransit</span>
+    <span class="pill">EF Core</span>
+    <span class="pill">Redis</span>
+    <span class="pill">SignalR</span>
+  </div>
+
+  <div class="hero-meta">
+    <div><b>Architecture</b>Microservices</div>
+    <div><b>Services</b>Three independent services</div>
+    <div><b>Communication</b>HTTP + Messaging</div>
+    <div><b>Data</b>Database per service</div>
+  </div>
+</section>
+
+
+<!-- SLIDE 13: MICROSERVICES ARCHITECTURE -->
+<section class="slide" id="microservices-architecture">
+  <span class="section-number">13</span>
+  <div class="eyebrow">System design</div>
+  <h2>Microservices architecture</h2>
+
+  <p class="muted">
+    The React frontend communicates through an API Gateway.
+    The gateway routes requests to the appropriate microservice.
+    Services communicate with each other using HTTP and RabbitMQ.
+  </p>
+
+  <div class="arch">
+    <svg viewBox="0 0 1000 525" role="img" aria-label="Microservices architecture diagram">
+      <defs>
+        <marker id="m3b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto-start-reverse">
+          <path d="M0,0 L0,6 L9,3 z" fill="#527eae"/>
+        </marker>
+        <marker id="m3w" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto-start-reverse">
+          <path d="M0,0 L0,6 L9,3 z" fill="#c69b48"/>
+        </marker>
+      </defs>
+
+      <rect x="350" y="12" width="300" height="56" rx="13" fill="#e7f0fc" stroke="#7196c2" stroke-width="2"/>
+      <text x="500" y="40" fill="#203d61" font-size="17" text-anchor="middle" font-weight="700">React Frontend</text>
+      <text x="500" y="58" fill="#607894" font-size="11" text-anchor="middle">localhost:5173</text>
+      <path d="M500 68 V104" stroke="#527eae" stroke-width="2.5" marker-end="url(#m3b)"/>
+
+      <rect x="330" y="104" width="340" height="60" rx="13" fill="#e8eefb" stroke="#6f86c9" stroke-width="2"/>
+      <text x="500" y="132" fill="#203d61" font-size="16" text-anchor="middle" font-weight="700">API Gateway (YARP) :5000</text>
+      <text x="500" y="151" fill="#607894" font-size="11" text-anchor="middle">routing · CORS · rate limiting</text>
+
+      <path d="M430 164 L175 218" stroke="#527eae" stroke-width="2.3" marker-end="url(#m3b)"/>
+      <path d="M500 164 V218" stroke="#527eae" stroke-width="2.3" marker-end="url(#m3b)"/>
+      <path d="M570 164 L825 218" stroke="#527eae" stroke-width="2.3" marker-end="url(#m3b)"/>
+
+      <rect x="40" y="218" width="270" height="86" rx="12" fill="#fff" stroke="#65a99b" stroke-width="2"/>
+      <text x="175" y="248" fill="#205d53" font-size="15" text-anchor="middle" font-weight="700">CatalogService :5001</text>
+      <text x="175" y="269" fill="#657b96" font-size="11" text-anchor="middle">users · JWT · products</text>
+      <text x="175" y="286" fill="#657b96" font-size="11" text-anchor="middle">stock reserve / release</text>
+
+      <rect x="365" y="218" width="270" height="86" rx="12" fill="#fff" stroke="#65a99b" stroke-width="2"/>
+      <text x="500" y="248" fill="#205d53" font-size="15" text-anchor="middle" font-weight="700">OrderService :5002</text>
+      <text x="500" y="269" fill="#657b96" font-size="11" text-anchor="middle">cart · orders · payment</text>
+      <text x="500" y="286" fill="#657b96" font-size="11" text-anchor="middle">coupons · expiry job</text>
+
+      <rect x="690" y="218" width="270" height="86" rx="12" fill="#fff" stroke="#65a99b" stroke-width="2"/>
+      <text x="825" y="248" fill="#205d53" font-size="15" text-anchor="middle" font-weight="700">ReviewService :5003</text>
+      <text x="825" y="269" fill="#657b96" font-size="11" text-anchor="middle">reviews · notifications</text>
+      <text x="825" y="286" fill="#657b96" font-size="11" text-anchor="middle">SignalR hub</text>
+
+      <text x="338" y="236" fill="#527eae" font-size="10" text-anchor="middle" font-weight="700">HTTP</text>
+      <path d="M365 244 H312" stroke="#527eae" stroke-width="2.2" marker-end="url(#m3b)"/>
+      <path d="M312 266 H365" stroke="#527eae" stroke-width="2.2" marker-end="url(#m3b)"/>
+
+      <path d="M175 304 V330" stroke="#a8b8cc" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="80" y="330" width="190" height="40" rx="9" fill="#e4f3ef" stroke="#65a99b" stroke-width="2"/>
+      <text x="175" y="355" fill="#205d53" font-size="13" text-anchor="middle" font-weight="700">CatalogDb</text>
+
+      <path d="M500 304 V330" stroke="#a8b8cc" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="405" y="330" width="190" height="40" rx="9" fill="#e4f3ef" stroke="#65a99b" stroke-width="2"/>
+      <text x="500" y="355" fill="#205d53" font-size="13" text-anchor="middle" font-weight="700">OrderDb</text>
+
+      <path d="M825 304 V330" stroke="#a8b8cc" stroke-width="2" stroke-dasharray="4 4"/>
+      <rect x="730" y="330" width="190" height="40" rx="9" fill="#e4f3ef" stroke="#65a99b" stroke-width="2"/>
+      <text x="825" y="355" fill="#205d53" font-size="13" text-anchor="middle" font-weight="700">ReviewDb</text>
+
+      <path d="M295 304 V420" stroke="#c69b48" stroke-width="2.3" marker-start="url(#m3w)" marker-end="url(#m3w)"/>
+      <path d="M620 304 V420" stroke="#c69b48" stroke-width="2.3" marker-end="url(#m3w)"/>
+      <path d="M945 304 V420" stroke="#c69b48" stroke-width="2.3" marker-start="url(#m3w)" marker-end="url(#m3w)"/>
+
+      <rect x="40" y="420" width="920" height="56" rx="12" fill="#fff7e6" stroke="#c69b48" stroke-width="2"/>
+      <text x="500" y="445" fill="#6b5320" font-size="15" text-anchor="middle" font-weight="700">RabbitMQ · events</text>
+      <text x="500" y="463" fill="#8a7440" font-size="11" text-anchor="middle">fanout exchanges · outbox in all services · retry · error queues</text>
+
+      <text x="500" y="506" fill="#8493a7" font-size="11" text-anchor="middle">Redis caching · separate database ownership</text>
+    </svg>
+  </div>
+
+  <p class="muted">
+    Events: ProductChanged, ProductDeleted, ReviewStatsChanged and OrderPaid.
+    OrderService and CatalogService also communicate through HTTP.
+  </p>
+</section>
+
+
+<!-- SLIDE 14: SERVICES AND DATABASES -->
+<section class="slide" id="ms-services">
+  <span class="section-number">14</span>
+  <div class="eyebrow">Service responsibilities</div>
+  <h2>Services and database ownership</h2>
+
+  <p class="muted">
+    Each service handles its own business functionality and stores
+    its data in a separate database.
+  </p>
+
+  <div class="grid three">
+    <div class="card">
+      <div class="icon">C</div>
+      <h3>CatalogService</h3>
+      <span class="pill">CatalogDb</span>
+      <ul>
+        <li>User registration and login</li>
+        <li>JWT token generation</li>
+        <li>Product and category management</li>
+        <li>Stock management</li>
+        <li>Product ratings and review counts</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">O</div>
+      <h3>OrderService</h3>
+      <span class="pill">OrderDb</span>
+      <ul>
+        <li>Shopping cart and checkout</li>
+        <li>Order management</li>
+        <li>Razorpay payment processing</li>
+        <li>Coupon management</li>
+        <li>Unpaid order expiry job</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="icon">R</div>
+      <h3>ReviewService</h3>
+      <span class="pill">ReviewDb</span>
+      <ul>
+        <li>Customer reviews ratings</li>
+        <li>Admin review management</li>
+        <li>Purchase records</li>
+        <li>Admin notifications</li>
+        <li>SignalR updates</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Database ownership:</strong>
+    A service does not directly access another service's database tables.
+    Services exchange information through APIs and messages.
+  </div>
+
+  <div class="callout">
+    <strong>Local data copies:</strong>
+    ReviewService maintains local product and purchase copies.
+    CatalogService maintains product rating and review-count copies.
+    Events keep these copies updated.
+  </div>
+</section>
+
+
+<!-- SLIDE 15: API GATEWAY -->
+<section class="slide" id="ms-gateway">
+  <span class="section-number">15</span>
+  <div class="eyebrow">Request routing</div>
+  <h2>API Gateway using YARP</h2>
+
+  <p class="muted">
+    The API Gateway provides one entry point for the frontend and
+    forwards requests to the appropriate backend service.
+  </p>
+
+  <div class="flow tight">
+    <div class="flowbox">
+      <b>React</b>
+      <small>Sends API request</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>YARP Gateway</b>
+      <small>Checks request path</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>Backend service</b>
+      <small>Processes request</small>
+    </div>
+  </div>
+
+  <table class="tbl">
+    <tr>
+      <th>Request path</th>
+      <th>Destination</th>
+    </tr>
+    <tr>
+      <td><code>/api/auth/</code></td>
+      <td>CatalogService</td>
+    </tr>
+    <tr>
+      <td><code>/api/cart/</code> and <code>/api/order/</code></td>
+      <td>OrderService</td>
+    </tr>
+    <tr>
+      <td><code>/api/reviews/</code></td>
+      <td>ReviewService</td>
+    </tr>
+    <tr>
+      <td>Other configured product routes</td>
+      <td>CatalogService</td>
+    </tr>
+  </table>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Centralized entry point</h3>
+      <p>
+        The frontend does not need to call every service using
+        a separate public address.
+      </p>
+    </div>
+
+     </div>
+</section>
+
+
+<!-- SLIDE 16: HTTP COMMUNICATION -->
+<section class="slide" id="http-communication">
+  <span class="section-number">16</span>
+  <div class="eyebrow">Synchronous communication</div>
+  <h2>HTTP communication using HttpClient</h2>
+
+  <p class="muted">
+    Used when one service needs an immediate response from another service.
+    Implemented using typed HttpClients in ASP.NET Core.
+  </p>
+
+  <div class="flow tight">
+    <div class="flowbox">
+      <b>OrderService</b>
+      <small>Needs product information</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>HttpClient</b>
+      <small>Sends HTTP request</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>CatalogService</b>
+      <small>Processes request</small>
+    </div>
+  </div>
+
+  <div class="flow tight">
+    <div class="flowbox">
+      <b>CatalogService</b>
+      <small>Returns data</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>HTTP Response</b>
+      <small>JSON response</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>OrderService</b>
+      <small>Uses returned data</small>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Request-response</h3>
+      <p>
+        The calling service waits for the other service
+        to return a response.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Service communication</h3>
+      <p>
+        Used for retrieving product details, checking prices
+        and reserving or releasing stock.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>HTTP resilience:</strong>
+    Typed HttpClients use timeout, retry and circuit breaker
+    policies to handle temporary service failures.
+    Automatic retries are disabled for unsafe HTTP methods such as POST.
+  </div>
+
+  <p class="muted">
+    If CatalogService is unavailable, checkout can return an error
+    instead of waiting indefinitely.
+  </p>
+</section>
+
+
+<!-- SLIDE 17: RABBITMQ MESSAGING -->
+<section class="slide" id="rabbitmq-messaging">
+  <span class="section-number">17</span>
+  <div class="eyebrow">Asynchronous communication</div>
+  <h2>RabbitMQ and MassTransit</h2>
+
+  <p class="muted">
+    Implemented message-based communication so services can publish
+    events and other services can process them independently.
+  </p>
+
+  <div class="flow tight">
+    <div class="flowbox">
+      <b>Producer</b>
+      <small>Publishes an event</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>RabbitMQ</b>
+      <small>Message broker</small>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>Consumer</b>
+      <small>Processes event</small>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>RabbitMQ</h3>
+      <p>
+        Receives and routes messages between different services.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>MassTransit</h3>
+      <p>
+        Provides an abstraction for configuring message publishers,
+        consumers and message handling.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Producer</h3>
+      <p>
+        Publishes an event when something happens in its service.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Consumer</h3>
+      <p>
+        Receives and processes the event from its queue.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Events implemented:</strong>
+    <ul>
+      <li><code>ProductChanged</code> – updates the product copy in ReviewService.</li>
+      <li><code>ProductDeleted</code> – removes related product and review data.</li>
+      <li><code>ReviewStatsChanged</code> – updates ratings and review counts in CatalogService.</li>
+      <li><code>OrderPaid</code> – records the purchase in ReviewService.</li>
+    </ul>
+  </div>
+
+  <p class="muted">
+    Each event uses a fanout exchange with a separate queue
+    for its consumer. The producer does not need to wait
+    for the consumer to finish processing.
+  </p>
+</section>
+
+
+<!-- SLIDE 18: RELIABILITY -->
+<section class="slide" id="reliability">
+  <span class="section-number">18</span>
+  <div class="eyebrow">Message reliability</div>
+  <h2>Retry, acknowledgement and Outbox</h2>
+
+  <p class="muted">
+    Message processing needs to handle failures so that temporary
+    problems do not cause messages to be lost or processed incorrectly.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Retry handling</h3>
+      <p>
+        When message processing fails, the consumer can try processing
+        it again according to the configured retry policy.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Acknowledgement</h3>
+      <p>
+        After successful processing, the consumer acknowledges
+        the message, telling the broker that the delivery is complete.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Error queue</h3>
+      <p>
+        Messages that continue to fail can be moved to an error queue
+        for inspection and replay.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Transactional Outbox</h3>
+      <p>
+        Stores outgoing messages together with database changes
+        so events can be delivered even when RabbitMQ is unavailable.
+      </p>
+    </div>
+  </div>
+
+  <div class="flow tight">
+    <div class="flowbox">
+      <b>Message received</b>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>Consumer processes</b>
+    </div>
+    <div class="arrow">→</div>
+    <div class="flowbox">
+      <b>Success</b>
+      <small>Acknowledgement</small>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Outbox test:</strong>
+    Stopped RabbitMQ, completed an order, verified that the message
+    remained in the OutboxMessage table, restarted RabbitMQ
+    and confirmed that the event was delivered.
+  </div>
+
+ </section>
+
+
+
+<!-- SLIDE 19: APPLICATION WORKFLOW -->
+<section class="slide" id="ms-workflow">
+  <span class="section-number">19</span>
+  <div class="eyebrow">Application workflow</div>
+  <h2>How the services work together</h2>
+
+  <p class="muted">
+    HTTP communication is used for operations requiring immediate responses,
+    while RabbitMQ events handle asynchronous updates between services.
+  </p>
+
+  <div class="workflow-sections">
+
+    <!-- CHECKOUT AND STOCK FLOW -->
+    <div class="card">
+      <h3>Checkout and stock flow</h3>
+
+      <div class="flow tight">
+        <div class="flowbox">
+          <b>OrderService</b>
+          <small>Checkout request</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flowbox">
+          <b>CatalogService</b>
+          <small>Checks and reserves stock</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flowbox">
+          <b>OrderService</b>
+          <small>Processes payment</small>
+        </div>
+      </div>
+
+      <ol>
+        <li>OrderService retrieves the current product price and stock from CatalogService.</li>
+        <li>CatalogService reserves the required stock atomically.</li>
+        <li>OrderService creates a Razorpay payment order and saves the order with Pending status.</li>
+        <li>After payment, the signature is verified and the order status is updated to Paid.</li>
+        <li>The OrderPaid event is saved through the Outbox and published using RabbitMQ.</li>
+        <li>ReviewService receives the event and records the purchase information.</li>
+      </ol>
+
+      <p class="muted">
+        If payment or order processing fails, reserved stock is released.
+        Unpaid orders are cancelled after 10 minutes by a background job.
+      </p>
+    </div>
+
+    <!-- REVIEW NOTIFICATION FLOW -->
+    <div class="card">
+      <h3>Review notification flow</h3>
+
+      <div class="flow tight">
+        <div class="flowbox">
+          <b>Customer</b>
+          <small>Submits a review</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flowbox">
+          <b>ReviewService</b>
+          <small>Saves the review</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flowbox">
+          <b>SignalR</b>
+          <small>Sends notification</small>
+        </div>
+        <div class="arrow">→</div>
+        <div class="flowbox">
+          <b>Admin UI</b>
+          <small>Displays notification</small>
+        </div>
+      </div>
+
+      <p class="muted">
+        When a customer submits a review, ReviewService saves it and uses
+        SignalR to notify connected administrators in real time.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- OTHER APPLICATION FEATURES -->
+  <div class="grid">
+    <div class="card">
+      <h3>Authentication</h3>
+      <p>
+        CatalogService handles login and generates JWT tokens.
+        Other services independently validate the token's signature,
+        issuer, audience and expiry before authorizing requests.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Service integration</h3>
+      <p>
+        HTTP APIs and RabbitMQ events allow services to exchange
+        information without sharing database tables.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Output Caching</h3>
+      <p>
+        API responses are cached to reduce repeated processing.
+        Review-list caching varies by review-related query parameters,
+        keeping filtered results separate.
+      </p>
+    </div>
+  </div>
+</section>
+    
+
+ 
+
+
+<!-- SLIDE 20: LEARNING AND RECAP -->
+<section class="slide" id="microservices-summary">
+  <span class="section-number">20</span>
+    <h2>Challenges and solutions</h2>
+
+  <p class="muted">
+    Working with independent services helped demonstrate the importance
+    of data consistency, reliable messaging, idempotency and failure handling.
+  </p>
+
+  <table class="tbl">
+    <tr>
+      <th>Problem</th>
+      <th>Solution / Lesson</th>
+    </tr>
+
+    <tr>
+      <td>Two buyers could pay for the last available unit.</td>
+      <td>Reserve stock atomically before payment.</td>
+    </tr>
+
+    <tr>
+      <td>A duplicate message could subtract stock twice.</td>
+      <td>Used idempotent message processing because messages can be delivered more than once.</td>
+    </tr>
+
+    <tr>
+      <td>Events could be lost if RabbitMQ was unavailable.</td>
+      <td>Used the Transactional Outbox Pattern.</td>
+    </tr>
+
+    <tr>
+      <td>Deleted products could leave orphan reviews.</td>
+      <td>Publish an event so the ReviewService can clean up related review data.</td>
+    </tr>
+
+    </table>
+
+  <div class="end-note">
+    Task 03 · Microservices E-Commerce Application
+  </div>
+</section>
+
+
+
+    </div>
+  </main>
+</div>
+<script>
+const links = [...document.querySelectorAll('.nav a')];
+
+const sections = links.map(link =>
+  document.querySelector(link.getAttribute('href'))
+);
+
+const title = document.querySelector('.topbar span');
+
+function getTaskName(index) {
+  if (index < 8) {
+    return '<strong>Task 1</strong> &nbsp; / &nbsp; Monolithic Application';
+  }
+
+  if (index < 11) {
+    return '<strong>Task 2</strong> &nbsp; / &nbsp; Shared Database Integration';
+  }
+
+  return '<strong>Task 3</strong> &nbsp; / &nbsp; Microservices Application';
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const index = sections.indexOf(entry.target);
+
+      links.forEach((link, i) => {
+        link.classList.toggle('active', i === index);
+      });
+
+      if (title) {
+        title.innerHTML = getTaskName(index);
+      }
+
+      if (links[index]) {
+        links[index].scrollIntoView({
+          block: 'nearest'
+        });
+      }
+    }
+  });
+}, {
+  rootMargin: '-25% 0px -60% 0px'
+});
+
+sections.forEach(section => {
+  if (section) {
+    observer.observe(section);
+  }
+});
+</script></body>
+</html>

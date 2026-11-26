@@ -1,0 +1,218 @@
+/* ===== Product detail ===== */
+.product-detail-page { padding: 30px 40px; }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-layout,
+.review-section {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  padding: 30px;
+}
+
+.detail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  background: var(--input-bg);
+  border-radius: var(--radius);
+}
+
+.detail-image img { max-width: 100%; max-height: 420px; object-fit: contain; }
+
+.detail-info h1 { margin: 0 0 10px; font-size: 30px; }
+.detail-info p { color: var(--text-secondary); line-height: 1.6; }
+.rating-line { color: var(--warning) !important; font-weight: 600; }
+.detail-price { color: var(--primary) !important; font-size: 32px; font-weight: 700; }
+
+.detail-info .product-category {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-small);
+}
+
+.qty-stepper button {
+  width: 40px;
+  height: 44px;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.qty-stepper button:disabled { opacity: 0.4; cursor: not-allowed; }
+.qty-stepper span { min-width: 40px; text-align: center; font-weight: 600; }
+
+.add-to-cart-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--primary);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-to-cart-btn:hover:not(:disabled) { background: var(--primary-hover); }
+.add-to-cart-btn:disabled { background: var(--text-muted); cursor: not-allowed; }
+
+.related-title { margin: 40px 0 16px; font-size: 22px; }
+
+/* ===== Reviews ===== */
+.review-section { margin-top: 30px; padding: 28px; }
+.review-section h2 { margin: 0 0 18px; font-size: 22px; }
+
+.review-section .rating-overview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.review-section .rating-overview h3 { margin: 0; font-size: 32px; color: var(--primary); }
+.review-section .rating-overview p,
+.review-section .review-count { margin: 0; color: var(--text-secondary); font-size: 14px; }
+
+.review-section .review-stars,
+.review-section .customer-review-stars { color: var(--warning); font-size: 20px; letter-spacing: 2px; }
+
+.review-section select,
+.review-section textarea {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-small);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.review-section select:focus,
+.review-section textarea:focus { border-color: var(--primary); outline: none; }
+
+.review-section .review-filters { margin-bottom: 16px; }
+
+.review-section .review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 24px;
+  padding: 20px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.review-section .review-form h4 { margin: 0; font-size: 18px; }
+.review-section .review-form textarea { min-height: 90px; background: var(--card-bg); resize: vertical; }
+
+.review-section .star { color: var(--border-color); font-size: 30px; cursor: pointer; }
+.review-section .star.filled,
+.review-section .star:hover { color: var(--warning); }
+
+.review-section .review-actions { display: flex; gap: 8px; }
+
+.review-section .review-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-small);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review-section .review-btn:hover {
+  background: var(--input-bg);
+}
+
+.review-section .review-btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.review-section .review-btn.primary:hover { background: var(--primary-hover); }
+.review-section .review-btn.danger { border-color: var(--danger); color: var(--danger); }
+.review-section .review-btn.danger:hover { background: var(--danger-bg); }
+
+.review-section .review-card {
+  margin-bottom: 14px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.review-section .review-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+.review-section .review-badge {
+  margin-left: 8px;
+  padding: 3px 9px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.review-section .review-comment { margin: 10px 0 4px; line-height: 1.6; word-break: break-word; }
+
+.review-section .review-comment.clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-section .read-more-btn {
+  margin-bottom: 10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.review-section .read-more-btn:hover { color: var(--primary-hover); text-decoration: underline; }
+.review-section .review-date { color: var(--text-muted); font-size: 13px; }
+.review-section .review-empty { padding: 24px; color: var(--text-secondary); text-align: center; }
+
+@media (max-width: 800px) {
+  .product-detail-page { padding: 20px 15px; }
+  .detail-layout { grid-template-columns: 1fr; padding: 20px; }
+}

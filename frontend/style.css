@@ -1,0 +1,37 @@
+:root {
+  /* Primary colors */
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --primary-light: #e0f2fe;
+
+  /* Backgrounds */
+  --page-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --input-bg: #f8fafc;
+
+  /* Text */
+  --text-primary: #172554;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+
+  /* Borders and shadows */
+  --border-color: #e2e8f0;
+  --card-shadow: 0 4px 15px rgba(23, 37, 84, 0.06);
+
+  /* Status colors */
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
+
+  /* Modal */
+  --overlay-bg: rgba(15, 23, 42, 0.65);
+
+  /* Common styles */
+  --radius: 12px;
+  --radius-small: 7px;
+}

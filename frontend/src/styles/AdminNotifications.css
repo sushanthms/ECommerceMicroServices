@@ -1,0 +1,129 @@
+.admin-notifications-page {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+.notif-page {
+  max-width: 1500px;
+  padding: 1px 10px;
+  color: var(--text-primary);
+}
+
+.notif-page h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.notif-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin: 25px 0;
+  padding: 16px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.notif-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-small);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.notif-btn:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.notif-btn:disabled {
+  opacity: 1;
+  cursor: default;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--border-color);
+}
+
+.notif-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.notif-card.unread {
+  background: var(--warning-bg);
+  border-left: 4px solid var(--primary);
+}
+
+.notif-card strong {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.notif-card:hover{
+  background: var(--primary-light);
+}
+
+.notif-card.unread:hover {
+  background: #ffedcf;
+}
+
+.notif-time {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.notif-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.notif-bell {
+  position: relative;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.notif-badge {
+  position: absolute;
+  top: -7px;
+  right: -9px;
+  background: var(--danger);
+  color: white;
+  font-size: 11px;
+  padding: 2px 5px;
+  border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+  .notif-page {
+    padding: 20px 12px;
+  }
+
+  .notif-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notif-actions {
+    flex-wrap: wrap;
+  }
+}

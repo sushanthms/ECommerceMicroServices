@@ -1,0 +1,79 @@
+/* ===== Checkout ===== */
+.checkout-panel {
+  margin: 20px 0;
+  padding: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+.checkout-items {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.checkout-items li,
+.price-lines p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.checkout-items li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Coupon */
+.coupon-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.coupon-row input {
+  flex: 1;
+  padding: 11px 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-small);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.coupon-row input:focus { border-color: var(--primary); outline: none; }
+.coupon-row input:disabled { opacity: 0.6; }
+
+.coupon-row button {
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.coupon-row button:hover:not(:disabled) { background: var(--primary-hover); }
+.coupon-row .cancel-btn { background: var(--danger); }
+
+/* Totals */
+.price-lines p { margin: 8px 0; color: var(--text-secondary); }
+.price-lines .discount-line { color: var(--success); }
+
+.price-lines .total-line {
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.checkout-panel .add-to-cart-btn {
+  width: 100%;
+  max-width: none;
+  margin-top: 20px;
+}

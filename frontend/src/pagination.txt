@@ -1,0 +1,5 @@
+// if the current page is greater than 2, then previous button is displayed. If the current page is greater than 3, then ... is displayed
+{page < totalPages - 1 && (<>{page < totalPages - 2 && <span>...</span>}<button onClick={() => setPage(totalPages)}>{totalPages}</button></>)}
+here if the first condition is true and second is true, then only ... will be displayed before the last page number
+when we are in last page, last page -1, and last page -2, then the ... before last page number wont be displayed.
+if the total pages is 10. then 8<10-2 is false so ... before last page number is not displayed

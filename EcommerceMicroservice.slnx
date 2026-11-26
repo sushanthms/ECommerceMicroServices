@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ApiGateway/ApiGateway.csproj" />
+  <Project Path="CatalogService/CatalogService.csproj" />
+  <Project Path="Contracts/Contracts.csproj" />
+  <Project Path="OrderService/OrderService.csproj" />
+  <Project Path="ReviewService/ReviewService.csproj" />
+</Solution>
