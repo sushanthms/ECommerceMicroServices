@@ -24,7 +24,8 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.ConfigurationOptions = redis;
 });
 
-builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<ProductService>();
 
 builder.Services.AddControllers();
 
@@ -72,7 +73,14 @@ builder.Services.AddMassTransit(x =>
 
     x.UsingRabbitMq((context, cfg) =>
     {
-        cfg.Host("localhost", "/", h => { h.Username("guest"); h.Password("guest"); });
+        cfg.Host(
+    builder.Configuration["RabbitMQ:Host"] ?? "localhost",
+    builder.Configuration["RabbitMQ:VirtualHost"] ?? "/",
+    h =>
+    {
+        h.Username(builder.Configuration["RabbitMQ:Username"] ?? "guest");
+        h.Password(builder.Configuration["RabbitMQ:Password"] ?? "guest");
+    });
         cfg.UseMessageRetry(r => r.Interval(3, TimeSpan.FromSeconds(5)));
         cfg.ConfigureEndpoints(context);
     });

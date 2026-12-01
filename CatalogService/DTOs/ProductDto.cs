@@ -2,7 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CatalogService.DTOs
 {
-    // What the Admin's "manual add product" form sends.
     public class ProductDto
     {
         [Required]
@@ -18,7 +17,6 @@ namespace CatalogService.DTOs
         public int Quantity { get; set; }
     }
 
-    // What we send back to the frontend when listing products.
     public class ProductResponseDto
     {
         public int Id { get; set; }
@@ -31,7 +29,6 @@ namespace CatalogService.DTOs
         public double AverageRating { get; set; }
         public int ReviewCount { get; set; }
     }
-
     public class ProductFilterDto
     {
         public string? Search { get; set; }

@@ -1,3 +1,4 @@
+
 using System.ComponentModel.DataAnnotations;
 
 namespace CatalogService.DTOs
@@ -13,6 +14,7 @@ namespace CatalogService.DTOs
         [Required, MinLength(6)]
         public string Password { get; set; } = string.Empty;
     }
+
     public class LoginDto
     {
         [Required, EmailAddress]
@@ -22,10 +24,8 @@ namespace CatalogService.DTOs
         public string Password { get; set; } = string.Empty;
     }
 
-    public class AuthResponseDto
+    public class GoogleLoginDto
     {
-        public string Token { get; set; } = string.Empty;
-        public string FullName { get; set; } = string.Empty;
-        public string Role { get; set; } = string.Empty;
+        public string IdToken { get; set; } = string.Empty;
     }
 }

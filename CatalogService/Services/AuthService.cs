@@ -1,3 +1,4 @@
+
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -10,29 +11,23 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace CatalogService.Services
 {
-    public class AuthService : IAuthService
+    public class AuthService
     {
         private readonly CatalogDbContext _db;
         private readonly IConfiguration _config;
-        private readonly ILogger<AuthService> _logger;
 
-        public AuthService(CatalogDbContext db, IConfiguration config, ILogger<AuthService> logger)
+        public AuthService(CatalogDbContext db, IConfiguration config)
         {
             _db = db;
             _config = config;
-            _logger = logger;
         }
 
-        public async Task<AuthResponseDto?> RegisterAsync(RegisterDto dto)
+        public async Task<object?> RegisterAsync(RegisterDto dto)
         {
-            _logger.LogInformation("Registration attempt for {Email}", dto.Email);
-
             var existing = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+
             if (existing != null)
-            {
-                _logger.LogWarning("Registration failed - email already exists: {Email}", dto.Email);
                 return null;
-            }
 
             var user = new User
             {
@@ -45,7 +40,7 @@ namespace CatalogService.Services
             _db.Users.Add(user);
             await _db.SaveChangesAsync();
 
-            return new AuthResponseDto
+            return new
             {
                 Token = GenerateToken(user),
                 FullName = user.FullName,
@@ -53,24 +48,17 @@ namespace CatalogService.Services
             };
         }
 
-        public async Task<AuthResponseDto?> LoginAsync(LoginDto dto)
+        public async Task<object?> LoginAsync(LoginDto dto)
         {
-            _logger.LogInformation("Login attempt for {Email}", dto.Email);
-
             var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+
             if (user == null)
-            {
-                _logger.LogWarning("Login failed - no user found for {Email}", dto.Email);
                 return null;
-            }
 
             if (!BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
-            {
-                _logger.LogWarning("Login failed - wrong password for {Email}", dto.Email);
                 return null;
-            }
 
-            return new AuthResponseDto
+            return new
             {
                 Token = GenerateToken(user),
                 FullName = user.FullName,
@@ -78,7 +66,7 @@ namespace CatalogService.Services
             };
         }
 
-        public async Task<AuthResponseDto?> GoogleLoginAsync(string idToken)
+        public async Task<object?> GoogleLoginAsync(string idToken)
         {
             GoogleJsonWebSignature.Payload payload;
 
@@ -91,14 +79,14 @@ namespace CatalogService.Services
                         Audience = new[] { _config["Google:ClientId"]! }
                     });
             }
-            catch (InvalidJwtException)// we use jwt here because google tokenid is also jwt. 
-            {// We are catching an exception related to the JWT format used by Google's ID token.
+            catch (InvalidJwtException)
+            {
                 return null;
             }
 
-            var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == payload.Email);// payload email is after the verification
+            var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == payload.Email);
 
-            if (user == null)// if the emailid is not existing in the database then we create an account for the user
+            if (user == null)
             {
                 user = new User
                 {
@@ -112,7 +100,7 @@ namespace CatalogService.Services
                 await _db.SaveChangesAsync();
             }
 
-            return new AuthResponseDto
+            return new
             {
                 Token = GenerateToken(user),
                 FullName = user.FullName,
@@ -120,7 +108,8 @@ namespace CatalogService.Services
             };
         }
 
-        // This was JwtHelper. Claims must stay the same: other services read them.
+        // Generates the JWT for the authenticated user.
+        // Claims must stay the same because other services read them.
         private string GenerateToken(User user)
         {
             var claims = new List<Claim>

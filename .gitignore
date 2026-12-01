@@ -1,13 +1,28 @@
-# Build output
-**/bin/
-**/obj/
-frontend/node_modules/
-frontend/dist/
+# .NET build files
+bin/
+obj/
 
-
-# IDE and OS files
+# Visual Studio
 .vs/
-.vscode/
 *.user
 *.suo
+
+# Local secrets and configuration
+appsettings.Local.json
+appsettings.*.Local.json
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Operating system
 .DS_Store
+Thumbs.db
+
+# Frontend dependencies
+node_modules/
+
+# Local VS Code settings
+.vscode/

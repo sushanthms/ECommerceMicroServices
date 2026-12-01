@@ -13,13 +13,10 @@ namespace CatalogService.Controllers
     {
         private readonly CatalogDbContext _db;
         private readonly OrderClient _orders;
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(CatalogDbContext db, OrderClient orders, ILogger<HomeController> logger)
+        public HomeController(CatalogDbContext db, OrderClient orders)
         {
             _db = db;
             _orders = orders;
-            _logger = logger;
         }
 
         [HttpGet("user")]

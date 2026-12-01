@@ -1,22 +1,20 @@
+
 using CatalogService.DTOs;
 using CatalogService.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using Microsoft.Extensions.Logging;
 
 namespace CatalogService.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]   // becomes /api/auth
-    public class AuthController : ControllerBase
+    [ApiController]// HTTP responses, model binding and validation
+    [Route("api/[controller]")]// becomes /api/auth
+    public class AuthController : ControllerBase// Provides methods like Ok(), BadRequest(), Unauthorized()
     {
-        private readonly IAuthService _authService;
-        private readonly ILogger<AuthController> _logger;
+        private readonly AuthService _authService;// Dependency Injection. The DI container provides the registered AuthService.
 
-        public AuthController(IAuthService authService, ILogger<AuthController> logger)
+        public AuthController(AuthService authService)
         {
             _authService = authService;
-            _logger = logger;
         }
 
         // POST /api/auth/register
@@ -24,6 +22,7 @@ namespace CatalogService.Controllers
         public async Task<IActionResult> Register(RegisterDto dto)
         {
             var result = await _authService.RegisterAsync(dto);
+
             if (result == null)
                 return BadRequest(new { message = "Email is already registered." });
 
@@ -35,18 +34,20 @@ namespace CatalogService.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
-            // await _appLogger.Log($"Login attempt for {dto.Email}");
             var result = await _authService.LoginAsync(dto);
+
             if (result == null)
                 return Unauthorized(new { message = "Invalid email or password." });
 
             return Ok(result);
         }
 
+        // POST /api/auth/google-login
         [HttpPost("google-login")]
         public async Task<IActionResult> GoogleLogin(GoogleLoginDto dto)
         {
             var result = await _authService.GoogleLoginAsync(dto.IdToken);
+
             if (result == null)
                 return Unauthorized(new { message = "Google sign-in failed." });
 
